@@ -121,7 +121,9 @@ sato@example.ed.jp,suzuki@example.ed.jp
 
 ## 生成AI（任意）
 
-先生がご自分の Gemini API キーを入れたときだけ動きます。入れなければ、
+先生がご自分の Gemini API キーを入れたときだけ動きます。使うのは**先生の画面だけ**です
+（指導案PDFの読み取りと、所見の下書き）。児童の画面に AI は出ません。モデルは
+`gemini-flash-latest`（その時点で最新の Gemini Flash）です。キーを入れなければ、
 外部への送信は起きません。くわしくは [プライバシーポリシー](privacy.html) をご覧ください。
 
 ---

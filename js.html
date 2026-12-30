@@ -451,12 +451,6 @@
         }
 
         document.getElementById('input-text').value = '';
-
-        // AIフィードバック
-        document.getElementById('ai-feedback-card').classList.add('d-none');
-        if (currentSession) {
-          requestAiFeedback(currentSession.title, text, currentSession.inputType, val);
-        }
       })
       .catch(err => {
         isSubmitting = false;
@@ -1520,24 +1514,6 @@
   }, 5000);
 
   /**
-   * AI Socrates (Gemini Integration)
-   */
-  function requestAiFeedback(sessionTitle, text, inputType, value) {
-    runGoogleScript('generateSocraticQuestion', sessionTitle, text, inputType, value)
-      .then(result => {
-        if (result && result.success && result.question) {
-          const card = document.getElementById('ai-feedback-card');
-          const textEl = document.getElementById('ai-feedback-text');
-          if (card && textEl) {
-            textEl.innerText = result.question;
-            card.classList.remove('d-none');
-          }
-        }
-      })
-      .catch(() => { }); // AIフィードバックは失敗しても無視
-  }
-
-  /**
    * Gemini API Key Management (Teacher)
    */
   function saveApiKey() {
@@ -1556,8 +1532,8 @@
         const el = document.getElementById('gemini-status');
         if (el) {
           el.innerHTML = result && result.hasKey
-            ? '<span class="text-success"><i class="bi bi-check-circle"></i> APIキー設定済み（AI問いかけ機能ON）</span>'
-            : '<span class="text-muted"><i class="bi bi-x-circle"></i> 未設定（設定するとAI問いかけ機能が有効になります）</span>';
+            ? '<span class="text-success"><i class="bi bi-check-circle"></i> APIキー設定済み（指導案の読み取り・所見の下書きが使えます）</span>'
+            : '<span class="text-muted"><i class="bi bi-x-circle"></i> 未設定（設定すると、指導案の読み取りと所見の下書きが使えます）</span>';
         }
       })
       .catch(() => { });

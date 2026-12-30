@@ -113,7 +113,7 @@ const CODE = read('code.gs');
     // 単元
     'saveUnit', 'getUnits', 'startSessionFromUnit', 'deleteUnit',
     // AI
-    'generateSocraticQuestion', 'parseLessonPdf', 'generateObservation',
+    'parseLessonPdf', 'generateObservation',
     'saveGeminiApiKey', 'hasGeminiApiKey',
     // 合言葉
     'checkTeacherPassword', 'changeTeacherPassword', 'hasTeacherPassword',
