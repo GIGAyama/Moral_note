@@ -70,7 +70,7 @@
 <body>
   <main>
     <h1>プライバシーポリシー</h1>
-    <p class="meta"><span>Moral_note</span><span>最終更新：2026年08月17日</span></p>
+    <p class="meta"><span>Moral_note</span><span>最終更新：2026年12月30日</span></p>
 
     <div class="callout">
       <p><strong>要点</strong></p>
@@ -135,7 +135,7 @@
       （限定的使用の要件を含む）に準拠します。</p>
 
         <h2>5. 生成AI（Google Gemini API）への送信について</h2>
-    <p>本アプリの一部の機能は、Google が提供する生成AI「Gemini API」を利用します。この機能を使ったときだけ、以下の内容が Google のサーバーへ送信されます。</p><div class="table-wrap"><table><tbody><tr><th>送信するもの</th><td>授業のテーマ、児童が入力した記述、スライダー等で選んだ値</td></tr><tr><th>送信しないもの</th><td>児童の氏名・ふりがな・メールアドレス（送信前に「この児童」という仮名に置き換えています）</td></tr><tr><th>送信先</th><td>Google LLC（アメリカ合衆国）／ generativelanguage.googleapis.com</td></tr><tr><th>API キーの置き場所</th><td>先生が用意した API キーを Apps Script のプロパティ（サーバー側）に保存します。キーがブラウザに送られることはありません。</td></tr></tbody></table></div><p><strong>API キーは、課金を有効にした（有料ティアの）ものをお使いください。</strong>無料ティアのキーでは、送信した内容が Google のモデル改善（機械学習）に使われる場合があります。有料ティアでは、送信した内容がモデルの学習に使われることはありません。くわしくは <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API の追加利用規約</a> をご確認ください。</p><p>生成AIの機能を使わなければ、これらの送信は発生しません。</p>
+    <p>本アプリの一部の機能は、Google が提供する生成AI「Gemini API」を利用します。この機能を使ったときだけ、以下の内容が Google のサーバーへ送信されます。</p><div class="table-wrap"><table><tbody><tr><th>送信するもの</th><td>所見の下書きでは、授業のテーマ、児童が入力した記述、スライダー等で選んだ値。指導案の読み取りでは、先生が選んだ PDF の中身</td></tr><tr><th>送信しないもの</th><td>児童の氏名・ふりがな・メールアドレス（送信前に「この児童」という仮名に置き換えています）。ただし、児童が書いた文の中に名前が入っていると、その文はそのまま送られます</td></tr><tr><th>使うモデル</th><td>gemini-flash-latest（その時点で最新の Gemini Flash を指す名前）</td></tr><tr><th>AI を使う場所</th><td>先生の画面だけです（指導案の読み取り、所見の下書き）。児童の画面に AI の答えは出ません。所見の下書きは、先生が読んで直してから使ってください。</td></tr><tr><th>送信先</th><td>Google LLC（アメリカ合衆国）／ generativelanguage.googleapis.com</td></tr><tr><th>API キーの置き場所</th><td>先生が用意した API キーを Apps Script のプロパティ（サーバー側）に保存します。キーがブラウザに送られることはありません。</td></tr></tbody></table></div><p><strong>API キーは、課金を有効にした（有料ティアの）ものをお使いください。</strong>無料ティアのキーでは、送信した内容が Google のモデル改善（機械学習）に使われる場合があります。有料ティアでは、送信した内容がモデルの学習に使われることはありません。くわしくは <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API の追加利用規約</a> をご確認ください。</p><p>生成AIの機能を使わなければ、これらの送信は発生しません。</p>
 
     <h2>6. Cookie・ローカルストレージ</h2>
     <p>Moral_note は、設定の保存や作業中データの一時保持のために、ブラウザのローカルストレージ等を使用することがあります。

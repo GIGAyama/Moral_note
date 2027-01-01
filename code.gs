@@ -1447,43 +1447,18 @@ function deleteUnit(unitId) {
 // =================================================================
 
 /**
- * AIによるソクラテス的問いかけ生成
+ * 生成AI に使うモデル。
+ *
+ * ⚠️ 特定の版（gemini-2.0-flash など）を書かないこと。Google は版を順に提供終了し、
+ *   gemini-2.0-flash は 2026-06-01 に終わりました。以前はここで版を渡しておらず、
+ *   正本 Gemini.gs の既定（2.0-flash）のまま、指導案の読み取りと所見の下書きが失敗する形でした。
+ *   gemini-flash-latest は「その時点の最新の Flash」を指す公式の別名です。
+ *
+ * ⚠️ 児童の画面から AI を呼ぶ関数を足さないこと。Gemini API の規約は、18 歳未満が使う
+ *   サービスでの利用を認めていません。以前は児童が送信すると AI が問いかけを返していましたが、
+ *   2026-12-30 にやめました。AI を呼ぶのは、1行目で assertTeacher_() を通る関数だけです。
  */
-function generateSocraticQuestion(sessionTitle, studentText, inputType, studentValue) {
-  const apiKey = GEMINI_API_KEY || SCRIPT_PROP.getProperty('GEMINI_API_KEY');
-  if (!apiKey) {
-    return { success: false, reason: 'NO_API_KEY' };
-  }
-
-  const prompt = `あなたは小学校の道徳の授業で、子供たちの「深い思考」を引き出すソクラテス的対話の専門家です。
-
-【授業テーマ】${sessionTitle}
-【子供の回答】${studentText || '（記述なし）'}
-【入力タイプ】${inputType === 'SLIDER' ? 'スライダー（値: ' + studentValue + '/100）' : inputType}
-
-以下のルールに従い、この子供に対して1つだけ「問いかけ」を生成してください：
-- 小学3〜6年生が理解できるやさしい日本語で書く
-- 40文字以内の短い問いかけにする
-- 答えを誘導せず、考えを広げる問いにする
-- 「なぜ？」「もし〜だったら？」「具体的には？」のいずれかのパターンを使う
-- 記述が空や極端に短い場合は、まず自分の考えを言葉にするよう促す
-
-問いかけのみを出力してください（説明や前置き不要）。`;
-
-  try {
-    // 通信・再試行・応答の取り出しは正本 Gemini.gs（GigaGemini）に任せる。
-    // API キーは正本側で x-goog-api-key ヘッダに載る（URL クエリには入れない）。
-    const question = GigaGemini.call({
-      apiKey: apiKey,
-      prompt: prompt,
-      generationConfig: { maxOutputTokens: 100, temperature: 0.7 }
-    });
-    return { success: true, question: question };
-  } catch (e) {
-    console.error('Gemini API Error:', e);
-    return { success: false, reason: e.toString() };
-  }
-}
+const AI_MODEL = 'gemini-flash-latest';
 
 /**
  * PDF指導案からの授業設定抽出
@@ -1529,6 +1504,7 @@ function parseLessonPdf(base64Data) {
     // PDF は parts に inline_data として混ぜる（正本の buildBody が req.parts を尊重する）。
     const result = GigaGemini.callJson({
       apiKey: apiKey,
+      model: AI_MODEL,
       parts: [
         { text: prompt },
         { inline_data: { mime_type: 'application/pdf', data: base64Data } }
@@ -1719,8 +1695,11 @@ ${historyText}
     // 通信・再試行・応答の取り出しは正本 Gemini.gs（GigaGemini）に任せる。
     const observation = GigaGemini.call({
       apiKey: apiKey,
+      model: AI_MODEL,
       prompt: prompt,
-      generationConfig: { maxOutputTokens: 500, temperature: 0.5 }
+      // いまの Flash は答える前に考える分もこの上限に数えます。500 のままだと、
+      // 考えているうちに上限へ届き、所見が途中で切れたり空になったりします。
+      generationConfig: { maxOutputTokens: 8192, temperature: 0.5 }
     });
     return { success: true, observation: observation, name: student[1], ruby: student[2] };
   } catch (e) {
