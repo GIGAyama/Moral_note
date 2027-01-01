@@ -37,8 +37,10 @@
 2. 「拡張機能」＞「Apps Script」を開きます。
 3. 既定の `コード.gs` の中身を消し、このリポジトリの `code.gs` を貼り付けます。
 4. 「＋」＞「スクリプト」で `Gemini.gs` を足し、中身を貼り付けます。
-5. 「＋」＞「HTML」で4つ作り、名前を `app-shell` / `css` / `js` / `js_patterns` にして、
-   それぞれ同名の `.html` の中身を貼り付けます。
+5. 「＋」＞「HTML」で9つ作り、次の名前を付けて、それぞれ同名の `.html` の中身を貼り付けます。
+   `app-shell` / `css` / `js` / `js_patterns` / `giga_links` /
+   `vendor_css` / `vendor_icons` / `vendor_js` / `fonts`
+   - **1つでも足りないと、画面が開きません。**
    - **`index.html` は貼らないでください。** あれは案内ページで、GAS では使いません。
 6. A の手順3・4と同じようにデプロイします。
 
@@ -46,7 +48,8 @@
 
 ## 最初に確かめること
 
-1. 公開した URL を、**ご自分のアカウント**で開きます。そのまま先生用の画面に入れます。
+1. 公開した URL を、**ご自分のアカウント**で開きます。右上の先生のしるし（人の絵）を押し、
+   はじめの1回だけ先生用のパスワードを決めると、先生用の画面に入れます。
    - 先生かどうかは、**アプリを公開したご本人か**で判定しています。
      初期設定の実行は要りません。
 2. スプレッドシートを開き、上のメニューに「こころスコープ」が出ることを確かめます。
@@ -121,7 +124,9 @@ sato@example.ed.jp,suzuki@example.ed.jp
 
 ## 生成AI（任意）
 
-先生がご自分の Gemini API キーを入れたときだけ動きます。入れなければ、
+先生がご自分の Gemini API キーを入れたときだけ動きます。使うのは**先生の画面だけ**です
+（指導案PDFの読み取りと、所見の下書き）。児童の画面に AI は出ません。モデルは
+`gemini-flash-latest`（その時点で最新の Gemini Flash）です。キーを入れなければ、
 外部への送信は起きません。くわしくは [プライバシーポリシー](privacy.html) をご覧ください。
 
 ---
@@ -142,6 +147,8 @@ npm test          # シートの点検・修整のテスト
 | `Gemini.gs` | 生成AIの呼び出し（[正本](https://github.com/GIGAyama/GIGAyama.github.io/blob/main/standards/gas/Gemini.gs)のコピー） |
 | `app-shell.html` | GAS の画面の外枠。`doGet` が読みます |
 | `css` / `js` / `js_patterns`.html | 画面の中身 |
+| `giga_links`.html | 利用規約・プライバシーへのリンクを出す部品（生成物。手では直しません） |
+| `vendor_css` / `vendor_icons` / `vendor_js` / `fonts`.html | Bootstrap・アイコン・グラフ・書体（生成物。手では直しません） |
 | `index.html` | **案内ページ**（moral-note.giga-school.com）。GAS へは送りません |
 | `docs/copy-distribution.md` | コピー用テンプレートの作り方（作者向け） |
 

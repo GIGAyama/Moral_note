@@ -3,6 +3,11 @@
 
 <head>
   <base target="_top">
+  <!-- Bootstrap・アイコン・書体（自己ホスト）を先に読み、このアプリの css で上書きします。
+       ⚠️ css.html の中から読まないこと。差しこまれた側の include( ) を、GAS は動かしません。 -->
+  <?!= include('vendor_css'); ?>
+  <?!= include('vendor_icons'); ?>
+  <?!= include('fonts'); ?>
   <?!= include('css'); ?>
 </head>
 
@@ -221,14 +226,6 @@
           <div class="dialogue-expand-hint">
             <i class="bi bi-arrows-fullscreen"></i> タップで<ruby>大<rt>おお</rt></ruby>きくする
           </div>
-        </div>
-      </div>
-
-      <div id="ai-feedback-card" class="card shadow-sm d-none mt-3 border-warning">
-        <div class="card-body p-4">
-          <h6 class="text-warning mb-2 fw-bold fs-5"><i class="bi bi-robot"></i> AI<ruby>先生<rt>せんせい</rt>
-            </ruby>からの<ruby>問<rt>と</rt></ruby>いかけ</h6>
-          <p id="ai-feedback-text" class="fw-bold mb-0 fs-4"></p>
         </div>
       </div>
     </div>
