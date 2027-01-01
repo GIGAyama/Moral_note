@@ -3,6 +3,11 @@
 
 <head>
   <base target="_top">
+  <!-- Bootstrap・アイコン・書体（自己ホスト）を先に読み、このアプリの css で上書きします。
+       ⚠️ css.html の中から読まないこと。差しこまれた側の include( ) を、GAS は動かしません。 -->
+  <?!= include('vendor_css'); ?>
+  <?!= include('vendor_icons'); ?>
+  <?!= include('fonts'); ?>
   <?!= include('css'); ?>
 </head>
 

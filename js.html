@@ -2409,7 +2409,8 @@
     Swal.fire({
       icon: 'error',
       title: 'エラーが発生しました',
-      text: err.toString()
+      // toString() だと、先生に見せる言葉の頭に「Error: 」が付きます
+      text: (err && err.message) || String(err)
     });
   }
 

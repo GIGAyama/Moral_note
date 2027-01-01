@@ -1461,6 +1461,14 @@ function deleteUnit(unitId) {
 const AI_MODEL = 'gemini-flash-latest';
 
 /**
+ * AI がうまくいかなかったわけを、先生に見せる言葉にします。
+ * Gemini.gs の例外は「AI_BUSY: AIが混み合っています…」のように、頭に機械向けの印が付いています。
+ */
+function aiFailureText_(e) {
+  return String((e && e.message) || e).replace(/^[A-Z][A-Z_]*:\s*/, '');
+}
+
+/**
  * PDF指導案からの授業設定抽出
  * クライアントから送信されたBase64データを受け取ります。
  */
@@ -1515,7 +1523,7 @@ function parseLessonPdf(base64Data) {
 
   } catch (e) {
     console.error(e);
-    return { success: false, error: 'PDFの解析に失敗: ' + e.toString() };
+    return { success: false, error: '指導案を読み取れませんでした。' + aiFailureText_(e) };
   }
 }
 
@@ -1699,12 +1707,14 @@ ${historyText}
       prompt: prompt,
       // いまの Flash は答える前に考える分もこの上限に数えます。500 のままだと、
       // 考えているうちに上限へ届き、所見が途中で切れたり空になったりします。
-      generationConfig: { maxOutputTokens: 8192, temperature: 0.5 }
+      // ⚠️ temperature / topP / topK は書かないこと。いまのモデルは読みません。
+      //    Google は「これからのモデルではエラーにする」と予告しています。
+      generationConfig: { maxOutputTokens: 8192 }
     });
     return { success: true, observation: observation, name: student[1], ruby: student[2] };
   } catch (e) {
     console.error('Gemini API Error:', e);
-    return { success: false, error: e.toString() };
+    return { success: false, error: '所見を作れませんでした。' + aiFailureText_(e) };
   }
 }
 

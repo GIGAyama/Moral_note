@@ -49,7 +49,8 @@ const CODE = read('code.gs');
 
   // code.gs が名前で読んでいる .html を全部集めます
   const needed = new Set();
-  for (const m of CODE.matchAll(/createTemplateFromFile\(\s*['"]([^'"]+)['"]/g)) needed.add(m[1]);
+  const shells = new Set();   // evaluate( ) される外枠。テンプレートの記法が動くのは、ここだけです
+  for (const m of CODE.matchAll(/createTemplateFromFile\(\s*['"]([^'"]+)['"]/g)) { needed.add(m[1]); shells.add(m[1]); }
   for (const m of CODE.matchAll(/createHtmlOutputFromFile\(\s*['"]([^'"]+)['"]/g)) needed.add(m[1]);
 
   // 外枠の .html が include している名前も集めます
@@ -67,6 +68,35 @@ const CODE = read('code.gs');
     }
   }
   if (needed.size) ok('E_HTML_SHIPPED', `GAS が読む ${needed.size} 枚の .html はすべて送られます`);
+
+  // 差しこまれる側の .html に、テンプレートの記法を書いていないか。
+  // include( ) は中身を「文字のまま」返すので、そこに書いた include( ) は動きません。
+  // ブラウザは <?…?> を黙って捨てるので、エラーも出ません。2026-08-28 から
+  // 2027-01-01 まで、Bootstrap・アイコン・書体の読みこみを css.html に書いていて、
+  // どれも当たらない（全部の画面が重なって出る）形で配っていました。
+  const nested = [...needed].filter((n) => !shells.has(n) && exists(`${n}.html`) && /<\?(?!xml\b)/.test(read(`${n}.html`)));
+  if (nested.length) {
+    fail('E_NESTED_INCLUDE',
+      `${nested.map((n) => `${n}.html`).join(', ')} に GAS のテンプレート記法があります。`
+      + `動くのは外枠（${[...shells].map((n) => `${n}.html`).join(', ')}）の中だけです。読みこみは外枠へ書いてください`);
+  } else {
+    ok('E_NESTED_INCLUDE', '差しこまれる側の .html に、動かないテンプレート記法はありません');
+  }
+
+  // 貼り付けで入れる先生への手順に、要るファイルが全部のっているか。
+  // 1 つでも抜けていると、手順どおりに貼っても画面が開きません。
+  for (const f of ['README.md', 'docs/copy-distribution.md']) {
+    const step = read(f).match(/「＋」＞「HTML」で(\d+)つ作り[\s\S]*?(?=\n\d+\. |\n#)/);
+    const named = new Set([...((step && step[0]) || '').matchAll(/`([A-Za-z_-]+)`/g)].map((m) => m[1]));
+    const lacking = [...needed].filter((n) => !named.has(n));
+    if (!step || lacking.length || Number(step[1]) !== needed.size) {
+      fail('E_GUIDE_FILES',
+        `${f} の「HTML で…つ作り」の手順が、いま要る ${needed.size} 枚とちがいます`
+        + (lacking.length ? `（抜けている: ${lacking.join(', ')}）` : ''));
+    } else {
+      ok('E_GUIDE_FILES', `${f} の手順に、要る ${needed.size} 枚がそろっています`);
+    }
+  }
 
   // 逆に、GitHub Pages に出すページを GAS へ送ってはいけません。
   // index.html を送ると GAS 側の画面と取り違えます。
